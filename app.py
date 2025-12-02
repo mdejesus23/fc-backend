@@ -4,10 +4,14 @@ from models import *
 import pytz
 
 app = Flask(__name__)
-CORS(app, origins=[
-    "http://localhost:5173",               # local dev
-    "https://fc-itw-melnard.web.app"      # production
-])
+CORS(
+    app,
+    origins=[
+        "http://localhost:5173",               # local dev
+        "https://fc-itw-melnard.web.app"      # production frontend
+    ],
+    supports_credentials=False               
+)
 
 # Timezone
 @app.route('/timezone/<key>', methods=['GET', 'POST'])
